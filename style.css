@@ -47,6 +47,39 @@ header {
   transform: translateY(-50%);
 }
 
+/* On load the shell grows once from its center: the wall winds outward and each
+   chamber appears as the wall reaches it. --at is when that happens, from 0 to 1.
+   The keyframes turn a steadily slowing angle into length along the spiral. */
+@media (prefers-reduced-motion: no-preference) {
+  .shell { --grow: 2.8s; }
+  .wall { stroke-dasharray: 1 1; animation: wind var(--grow) linear backwards; }
+  .chamber { animation: settle 0.9s ease-out calc(var(--at) * var(--grow)) backwards; }
+}
+@keyframes settle { from { opacity: 0; } }
+@keyframes wind {
+  0% { stroke-dashoffset: 1.0000; }
+  5% { stroke-dashoffset: 0.9942; }
+  10% { stroke-dashoffset: 0.9857; }
+  15% { stroke-dashoffset: 0.9736; }
+  20% { stroke-dashoffset: 0.9567; }
+  25% { stroke-dashoffset: 0.9338; }
+  30% { stroke-dashoffset: 0.9036; }
+  35% { stroke-dashoffset: 0.8649; }
+  40% { stroke-dashoffset: 0.8166; }
+  45% { stroke-dashoffset: 0.7581; }
+  50% { stroke-dashoffset: 0.6894; }
+  55% { stroke-dashoffset: 0.6113; }
+  60% { stroke-dashoffset: 0.5254; }
+  65% { stroke-dashoffset: 0.4344; }
+  70% { stroke-dashoffset: 0.3418; }
+  75% { stroke-dashoffset: 0.2519; }
+  80% { stroke-dashoffset: 0.1694; }
+  85% { stroke-dashoffset: 0.0991; }
+  90% { stroke-dashoffset: 0.0453; }
+  95% { stroke-dashoffset: 0.0115; }
+  100% { stroke-dashoffset: 0.0000; }
+}
+
 .intro { position: relative; max-width: 27rem; }
 
 h1 {
@@ -61,6 +94,8 @@ h1 {
 .intro p { margin: 1.75rem 0 1.5rem; font-size: 1.25rem; line-height: 1.45; }
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 nav a { padding: 0.25rem 0; color: #fff; }
+.motto { margin-top: 2rem; font-size: 0.9375rem; line-height: 1.45; }
+.motto figcaption { color: #a9b6bb; }
 
 main { padding: 0 var(--gutter); }
 
