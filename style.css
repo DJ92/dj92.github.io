@@ -39,13 +39,20 @@ header {
   color: #fff;
 }
 
+/* The shell and its quote. The shell runs off the right edge; the quote stops at
+   the page margin. The width leaves room for the quote below the shell. */
 .shell {
+  --bleed: 9vw;
   position: absolute;
   top: 50%;
-  right: -9vw;
-  width: max(62vw, 46rem);
+  right: 0;
+  width: min(39vw, (min(88vh, 50rem) - 9rem) * 1.35 - 9vw);
   transform: translateY(-50%);
 }
+.shell svg { display: block; width: calc(100% + var(--bleed)); }
+.shell blockquote, .shell figcaption { margin-right: var(--gutter); font-size: 0.9375rem; line-height: 1.45; text-align: right; text-wrap: balance; }
+.shell blockquote { margin-top: 1.25rem; }
+.shell figcaption { color: #a9b6bb; }
 
 /* On load the shell grows once from its center: the wall winds outward and each
    chamber appears as the wall reaches it. --at is when that happens, from 0 to 1.
@@ -94,8 +101,6 @@ h1 {
 .intro p { margin: 1.75rem 0 1.5rem; font-size: 1.25rem; line-height: 1.45; }
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 nav a { padding: 0.25rem 0; color: #fff; }
-.motto { margin-top: 2rem; font-size: 0.9375rem; line-height: 1.45; }
-.motto figcaption { color: #a9b6bb; }
 
 main { padding: 0 var(--gutter); }
 
@@ -116,9 +121,13 @@ li p { max-width: 38ch; margin-top: 0.25rem; color: var(--muted); }
 footer { padding: 2rem var(--gutter) 3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9375rem; }
 footer p { max-width: 60ch; }
 
+/* Too narrow for the quote beside the text: stack the shell above it */
+@media (max-width: 64rem) {
+  header { flex-direction: column; align-items: flex-start; gap: 2.5rem; min-height: 0; padding-top: 1.5rem; }
+  .shell { --bleed: 22vw; position: static; align-self: flex-end; width: min(64vw, 30rem); margin-right: calc(-1 * var(--gutter)); transform: none; }
+  .shell blockquote, .shell figcaption { margin-left: -20vw; }
+}
 @media (max-width: 48rem) {
-  header { min-height: 0; padding-top: 88vw; }
-  .shell { top: -6vw; right: -22vw; width: 112vw; transform: none; }
   section { grid-template-columns: 1fr; }
 }
 
