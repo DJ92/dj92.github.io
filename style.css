@@ -86,11 +86,3 @@ footer p { max-width: 60ch; }
   .shell { top: -6vw; right: -22vw; width: 112vw; transform: none; }
   section { grid-template-columns: 1fr; }
 }
-
-/* The shell draws itself once on load */
-@media (prefers-reduced-motion: no-preference) {
-  .whorl { stroke-dasharray: 1; animation: draw 1.8s ease-out both; }
-  .septa { animation: appear 0.9s 1.1s ease-out both; }
-  @keyframes draw { from { stroke-dashoffset: 1; } }
-  @keyframes appear { from { opacity: 0; } }
-}
