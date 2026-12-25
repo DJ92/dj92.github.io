@@ -144,7 +144,7 @@
 <ul>
 <li><a href="https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation">Two-tower candidate generation</a><p>Embedding-based retrieval, compared with popularity and matrix factorization baselines.</p></li>
 <li><a href="https://github.com/DJ92/applied-ml/tree/main/ranking-systems/01-dcnv2-commerce-ranking">DCN-V2 commerce ranking</a><p>Deep ranking over sparse and dense features, with ablation and calibration analysis.</p></li>
-<li><a href="https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab">ONNX latency lab</a><p>PyTorch-to-ONNX export with a CPU benchmark you can rerun.</p></li>
+<li><a href="https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab">ONNX latency lab</a><p>A CPU benchmark you can rerun. ONNX Runtime scored one row 4-5x faster than eager PyTorch, using untrained weights.</p></li>
 <li><a href="https://github.com/DJ92/applied-ml/tree/main/risk-systems/01-realtime-payment-risk-decisioning">Payment risk decisioning</a><p>Event-time features, stream scoring, and approve, review, or decline thresholds.</p></li>
 </ul>
 </section>
@@ -167,8 +167,8 @@
 <section id="designs" aria-labelledby="designs-title">
 <h2 id="designs-title">System designs</h2>
 <ul>
-<li><a href="https://github.com/DJ92/ml-system-design/blob/main/designs/01-newsfeed-ranking.md">News feed ranking</a><p>Two-stage retrieval and ranking for a large consumer feed.</p></li>
-<li><a href="https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md">Commerce recommendation stack</a><p>Candidate generation, ranking, online features, serving, and rollout in one design.</p></li>
+<li><a href="https://github.com/DJ92/ml-system-design/blob/main/designs/01-newsfeed-ranking.md">News feed ranking</a><p>Two-stage retrieval and ranking, designed for 100M+ daily users with a p99 latency target under 100 ms.</p></li>
+<li><a href="https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md">Commerce recommendation stack</a><p>Candidate generation, ranking, online features, serving, and rollout, designed for a p99 latency target under 100 ms.</p></li>
 </ul>
 </section>
 <section id="notes" aria-labelledby="notes-title">
@@ -184,7 +184,7 @@
 </ul>
 </section>
 </main>
-<footer><p>These are personal projects. Scale and latency figures in the designs are targets, not measured production results.</p></footer>
+<footer><p>Personal projects, with the code, designs, and notes all public on GitHub.</p></footer>
 <button class="to-top" type="button" aria-label="Back to top">
 <svg viewBox="-340 -370 820 660" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
 <clipPath id="button-outline"><path d="M99 144L86 155L72 165L57 174L41 182L24 188L7 193L-12 196L-31 197L-50 196L-69 194L-89 190L-108 183L-127 175L-145 165L-163 153L-179 140L-195 124L-209 107L-222 88L-233 68L-243 47L-250 24L-255 0L-258 -24L-259 -49L-258 -75L-254 -100L-247 -126L-238 -151L-226 -176L-212 -199L-196 -222L-177 -244L-156 -264L-132 -282L-107 -298L-80 -312L-51 -323L-20 -332L11 -338L44 -341L77 -341L110 -337L144 -331L178 -321L210 -308L243 -292L273 -272L303 -249L330 -223L356 -194L379 -162L399 -128L416 -91L430 -53L440 -12L446 30L449 73L447 117L442 161C351 136 173 111 99 144Z"/></clipPath>
