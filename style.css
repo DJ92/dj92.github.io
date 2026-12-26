@@ -7,12 +7,24 @@
 }
 
 :root {
+  color-scheme: light;
   --ink: #000;
   --page: #fff;
+  --cover: #e6eef0;
   --muted: #4c5a60;
   --rule: #cfd8db;
   --link: #0a5a66;
   --gutter: clamp(1.25rem, 5vw, 5rem);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf3f4;
+  --page: #10191c;
+  --cover: #000;
+  --muted: #a9b6bb;
+  --rule: #2b3a3f;
+  --link: #7fd0dc;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -35,8 +47,7 @@ header {
   align-items: flex-end;
   min-height: min(88vh, 50rem);
   padding: var(--gutter);
-  background: #000;
-  color: #fff;
+  background: var(--cover);
 }
 
 /* The shell and its quote. The shell runs off the right edge; the quote stops at
@@ -52,7 +63,7 @@ header {
 .shell svg { display: block; width: calc(100% + var(--bleed)); }
 .shell blockquote, .shell figcaption { margin-right: var(--gutter); font-size: 0.9375rem; line-height: 1.45; text-align: right; text-wrap: balance; }
 .shell blockquote { margin-top: 1.25rem; }
-.shell figcaption { color: #a9b6bb; }
+.shell figcaption { color: var(--muted); }
 
 /* On load the shell grows once from its center: the wall winds outward and each
    chamber appears as the wall reaches it. --at is when that happens, from 0 to 1.
@@ -100,7 +111,23 @@ h1 {
 
 .intro p { margin: 1.75rem 0 1.5rem; font-size: 1.25rem; line-height: 1.45; }
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-nav a { padding: 0.25rem 0; color: #fff; }
+nav a { padding: 0.25rem 0; color: inherit; }
+
+.theme {
+  position: absolute;
+  top: 1rem;
+  left: calc(var(--gutter) - 0.625rem);
+  padding: 0.625rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.theme:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.theme:focus-visible { outline: 3px solid currentColor; }
+.theme svg { display: block; width: 1.5rem; }
+[data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }
 
 main { padding: 0 var(--gutter); }
 
@@ -143,8 +170,8 @@ footer p { max-width: 60ch; }
   border: 0;
   border-radius: 2rem;
   outline: 2px solid var(--page);
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--page);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
